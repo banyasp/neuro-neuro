@@ -1,0 +1,2 @@
+// weights_mode: int8 [1][1], 1 words, addr = i*1 + j
+01
