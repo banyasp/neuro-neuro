@@ -1,35 +1,31 @@
 `timescale 1ns/1ns
 
-// Testbench for alif.v against the ML golden vectors in ML/handoff/alif/ (see spec.md there).
+// Testbench for lif.v against the ML golden vectors in ML/handoff/lif/ (see spec.md there).
 //
-// Builds the 46 -> 64 -> 2 network:
-//   layer 1: 64 ALIF neurons (alif.v), 46 inputs each, driven by input_spikes.mem
-//   layer 2:  2 plain LIF neurons (lif.v), 64 inputs each, driven by the GOLDEN layer-1 spikes
-//             (expected_spk_l1.mem)
-// Layer 2 is fed the golden spikes on purpose: the neurons register their spike output, so
-// chaining the RTL layers directly would put layer 2 one timestep behind the reference (spec:
-// layer 2 uses layer 1's spikes from the SAME timestep). This way each layer is checked on its own.
+// Builds the 46 -> 64 -> 2 network out of lif instances:
+//   layer 1: 64 neurons, 46 inputs each, driven by input_spikes.mem
+//   layer 2:  2 neurons, 64 inputs each, driven by the GOLDEN layer-1 spikes (expected_spk_l1.mem)
+// Layer 2 is fed the golden spikes on purpose: lif registers its spike output, so chaining the
+// RTL layers directly would put layer 2 one timestep behind the reference (spec: layer 2 uses
+// layer 1's spikes from the SAME timestep). This way each layer is checked on its own.
 //
-// Every timestep checks: all 64 l1 membranes + adaptation registers + spikes,
-// both l2 membranes + spikes. At the end of each window: output spike counts and the decision.
+// Every timestep checks: all 64 l1 membranes + spikes, both l2 membranes + spikes.
+// At the end of each window: output spike counts and the seizure decision.
 //
 // Run from the hardware/ directory:
-//   iverilog -g2012 -o alif_tb.vvp alif.v lif.v alif_tb.v && vvp alif_tb.vvp
+//   iverilog -g2012 -o tb_lif.vvp lif.v tb_lif.v && vvp tb_lif.vvp
 // Override the vector location with +HANDOFF=<path ending in />.
 
-module alif_tb();
+module tb_lif();
 
 	localparam int N_IN  = 46;
 	localparam int N_H   = 64;
 	localparam int N_OUT = 2;
 	localparam int T     = 128;
 	localparam int K     = 5;
-	localparam int K_A   = 7;    // adaptation leak shift (layer 1 only)
-	localparam int A_INC = 16;   // adaptation step (layer 1 only)
 	localparam int THETA = 64;
 	localparam int VW    = 16;   // membrane bits
 	localparam int WW    = 8;    // weight bits
-	localparam int N_CASES = 5;
 	localparam int MAX_PRINT = 10;  // mismatches printed per case
 
 	// ---------------- golden data ----------------
@@ -38,7 +34,6 @@ module alif_tb();
 	reg        [N_IN-1:0]  in_spk     [0:T-1];
 	reg        [N_H-1:0]   exp_spk1   [0:T-1];
 	reg        [VW-1:0]    exp_mem1   [0:T*N_H-1];
-	reg        [VW-1:0]    exp_adp1   [0:T*N_H-1];
 	reg        [VW-1:0]    exp_mem2   [0:T*N_OUT-1];
 	reg        [N_OUT-1:0] exp_out    [0:T-1];
 	reg        [15:0]      exp_counts [0:N_OUT-1];
@@ -57,17 +52,14 @@ module alif_tb();
 	wire [N_H-1:0]          l1_spk;
 	wire [N_OUT-1:0]        l2_spk;
 	wire signed [VW-1:0]    l1_mem [0:N_H-1];
-	wire signed [VW-1:0]    l1_adp [0:N_H-1];
 	wire signed [VW-1:0]    l2_mem [0:N_OUT-1];
 
 	genvar g;
 	generate
 		for (g = 0; g < N_H; g = g + 1) begin : L1
-			alif #(.num_inputs(N_IN), .leak_shift(K), .leak_adapt_shift(K_A), .bit_width(VW),
-			       .w_width(WW), .thresholdV(THETA), .adaptation(A_INC))
+			lif #(.num_inputs(N_IN), .leak_shift(K), .bit_width(VW), .w_width(WW), .thresholdV(THETA))
 				u (.clk(clk), .rst(rst), .input_spikes(l1_in), .w_ij_packed(w1_bus[g]), .spike(l1_spk[g]));
 			assign l1_mem[g] = u.v_j;
-			assign l1_adp[g] = u.bonus_thresholdV;
 		end
 		for (g = 0; g < N_OUT; g = g + 1) begin : L2
 			lif #(.num_inputs(N_H), .leak_shift(K), .bit_width(VW), .w_width(WW), .thresholdV(THETA))
@@ -92,7 +84,6 @@ module alif_tb();
 			$readmemh({dir, "input_spikes.mem"}, in_spk);
 			$readmemh({dir, "expected_spk_l1.mem"}, exp_spk1);
 			$readmemh({dir, "expected_mem_l1.mem"}, exp_mem1);
-			$readmemh({dir, "expected_adapt_l1.mem"}, exp_adp1);
 			$readmemh({dir, "expected_mem_l2.mem"}, exp_mem2);
 			$readmemh({dir, "expected_out.mem"}, exp_out);
 			$readmemh({dir, "expected_counts.mem"}, exp_counts);
@@ -108,7 +99,7 @@ module alif_tb();
 
 			for (j = 0; j < N_OUT; j = j + 1) counts[j] = 0;
 
-			// reset membranes and adaptation registers at the start of the window
+			// reset membranes at the start of the window
 			@(negedge clk);
 			rst   = 0;
 			l1_in = '0;
@@ -124,13 +115,10 @@ module alif_tb();
 				#1;
 
 				for (j = 0; j < N_H; j = j + 1) begin
-					if (l1_mem[j] !== $signed(exp_mem1[t*N_H + j]) ||
-					    l1_adp[j] !== $signed(exp_adp1[t*N_H + j]) ||
-					    l1_spk[j] !== exp_spk1[t][j]) begin
+					if (l1_mem[j] !== $signed(exp_mem1[t*N_H + j]) || l1_spk[j] !== exp_spk1[t][j]) begin
 						if (errs < MAX_PRINT)
-							$display("  MISMATCH t=%0d L1[%0d]: mem=%0d a=%0d spk=%b  expected mem=%0d a=%0d spk=%b",
-							         t, j, l1_mem[j], l1_adp[j], l1_spk[j],
-							         $signed(exp_mem1[t*N_H + j]), $signed(exp_adp1[t*N_H + j]), exp_spk1[t][j]);
+							$display("  MISMATCH t=%0d L1[%0d]: mem=%0d spk=%b  expected mem=%0d spk=%b",
+							         t, j, l1_mem[j], l1_spk[j], $signed(exp_mem1[t*N_H + j]), exp_spk1[t][j]);
 						errs = errs + 1;
 					end
 				end
@@ -169,16 +157,15 @@ module alif_tb();
 
 	string base;
 	initial begin
-		if (!$value$plusargs("HANDOFF=%s", base)) base = "../ML/handoff/alif/";
+		if (!$value$plusargs("HANDOFF=%s", base)) base = "../ML/handoff/lif/";
 
 		run_case(base);
 		run_case({base, "saturation/"});
 		run_case({base, "dense/"});
 		run_case({base, "seizure/"});
-		run_case({base, "adaptation/"});
 
-		if (total_errors == 0) $display("ALL %0d CASES PASSED", N_CASES);
-		else                   $display("%0d of %0d cases FAILED (%0d mismatches)", cases_failed, N_CASES, total_errors);
+		if (total_errors == 0) $display("ALL 4 CASES PASSED");
+		else                   $display("%0d of 4 cases FAILED (%0d mismatches)", cases_failed, total_errors);
 		$finish;
 	end
 

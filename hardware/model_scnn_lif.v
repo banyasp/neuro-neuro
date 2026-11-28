@@ -1,7 +1,7 @@
 `timescale 1ns/1ps
 // Shared-kernel SCNN built from the team's lif_layer and lif modules.
 // One accepted input frame runs through all three layers before the next is accepted.
-module scnn_lif #(
+module model_scnn_lif #(
     parameter integer N_CH = 23,
     parameter integer K = 16,
     parameter integer FILTERS_A = 4,

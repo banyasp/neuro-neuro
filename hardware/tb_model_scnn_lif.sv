@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-module scnn_tb;
+module tb_model_scnn_lif;
     localparam integer T=128, N1=184, N2=16;
     localparam integer TIMEOUT = 100;
     reg clk=0, rst_n=1, sample_valid=0;
@@ -17,7 +17,7 @@ module scnn_tb;
     for (o=0; o<2; o=o+1) assign actual_v3[o] = dut.v3[o];
 `else
     localparam integer EXPECTED_CYCLES = 4, ABORT_AFTER = 1;
-    scnn_lif dut (.*);
+    model_scnn_lif dut (.*);
     // Exercise the existing named-port API with both new inputs deliberately omitted.
     wire legacy_spike;
     lif_layer #(.N_IN(1), .N_OUT(1)) legacy (
