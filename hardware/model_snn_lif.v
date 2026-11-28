@@ -17,7 +17,7 @@
 // Constraint: lif has no enable, so every neuron leaks every clock. Feed the T timesteps
 // of a window on consecutive clocks (in_valid held high), let the pipeline drain
 // N_LAYERS clocks, then pulse rst before the next window.
-module model_cnn_lif #(
+module model_snn_lif #(
 	parameter int N_IN       = 46,
 	parameter int N_H        = 64,
 	parameter int N_OUT      = 2,
