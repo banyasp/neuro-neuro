@@ -14,16 +14,13 @@ module lif_layer #(
 	parameter int LEAK_SHIFT = 5,
 	parameter int V_WIDTH    = 16,
 	parameter int W_WIDTH    = 8,
-	parameter signed [V_WIDTH-1:0] THETA = 64,
-	parameter bit USE_STEP_CONTROL = 0
+	parameter signed [V_WIDTH-1:0] THETA = 64
 ) (
 	input  wire                          clk,
 	input  wire                          rst,        // active low, clears every membrane
 	input  wire [N_IN-1:0]               in_spikes,
 	input  wire [N_IN*N_OUT*W_WIDTH-1:0] w_flat,
-	output wire [N_OUT-1:0]              out_spikes,
-	input  wire                          step_en,
-	input  wire                          window_clear
+	output wire [N_OUT-1:0]              out_spikes
 );
 
 	genvar j, i;
@@ -40,16 +37,13 @@ module lif_layer #(
 				.leak_shift(LEAK_SHIFT),
 				.bit_width (V_WIDTH),
 				.w_width   (W_WIDTH),
-				.thresholdV(THETA),
-				.USE_STEP_CONTROL(USE_STEP_CONTROL)
+				.thresholdV(THETA)
 			) u (
 				.clk         (clk),
 				.rst         (rst),
 				.input_spikes(in_spikes),
 				.w_ij_packed (w_j),
-				.spike       (out_spikes[j]),
-				.step_en     (step_en),
-				.window_clear(window_clear)
+				.spike       (out_spikes[j])
 			);
 		end
 	endgenerate

@@ -4,7 +4,7 @@
 //   2. integrate: for each active input i (increasing i): v = sat(v + w[i])  (saturate after EVERY add)
 //   3. fire:      spike = (v >= thresholdV)   (signed compare)
 //   4. reset:     if spike, v = v - thresholdV
-// Registered: on each posedge clk, v_j and spike update to the values for the current timestep.
+// A step commits the next membrane and spike together. Legacy mode steps on every clock.
 // rst is active low and clears the membrane (use it at the start of every window).
 module lif #(
 	parameter int num_inputs = 46,
@@ -12,13 +12,16 @@ module lif #(
 	parameter int bit_width  = 16,                        // membrane width (int16)
 	parameter int w_width    = 8,                         // weight width (int8)
 	parameter signed [bit_width-1:0] thresholdV = 64,
-	parameter signed [bit_width-1:0] restV      = 0       // value v_j resets to on rst
+	parameter signed [bit_width-1:0] restV      = 0,      // reset membrane
+	parameter bit USE_STEP_CONTROL = 0                    // legacy named callers can omit the two control ports
 ) (
 	input  wire clk,
 	input  wire rst,
 	input  wire [num_inputs-1:0] input_spikes,
 	input  wire signed [(num_inputs*w_width)-1:0] w_ij_packed,  // weight i at [i*w_width +: w_width]
-	output reg  spike
+	output reg  spike,
+	input  wire step_en,       // used only when USE_STEP_CONTROL is set
+	input  wire window_clear   // synchronous, takes priority over step_en
 );
 
 	// membrane potential
@@ -64,7 +67,10 @@ module lif #(
 		if (!rst) begin
 			v_j   <= restV;
 			spike <= 1'b0;
-		end else begin
+		end else if (USE_STEP_CONTROL && window_clear) begin
+			v_j   <= restV;
+			spike <= 1'b0;
+		end else if (!USE_STEP_CONTROL || step_en) begin
 			v_j   <= v_j_next;
 			spike <= (u_j_sat >= thresholdV);
 		end
