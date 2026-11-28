@@ -25,8 +25,9 @@ module model_snn_lif #(
 	parameter int V_WIDTH    = 16,
 	parameter int W_WIDTH    = 8,
 	parameter signed [V_WIDTH-1:0] THETA = 64,
-	parameter W1_FILE = "weights_l1.mem",
-	parameter W2_FILE = "weights_l2.mem"
+	parameter WEIGHT_DIR = "../trained_weights/", // relative to hardware/; point at a subfolder for another weight set
+	parameter W1_FILE = {WEIGHT_DIR, "weights_snn_lif_layer1.mem"},
+	parameter W2_FILE = {WEIGHT_DIR, "weights_snn_lif_layer2.mem"}
 ) (
 	input  wire             clk,
 	input  wire             rst,          // active low

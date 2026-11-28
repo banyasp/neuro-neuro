@@ -1,4 +1,4 @@
-// ALIF SNN (Model B): N_IN -> N_H -> N_OUT, per ML/handoff/alif_chb01/spec.md.
+// ALIF SNN (Model B): N_IN -> N_H -> N_OUT, per ML/handoff/alif/spec.md.
 //   Layer 1 (hidden): ALIF neurons (alif_layer.v -> alif.v), adaptive threshold.
 //   Layer 2 (output): plain LIF neurons (lif_layer.v -> lif.v), exactly Model A's math.
 // All layer sizes are parameters; wiring, weight buses and generate loops resize automatically.
@@ -25,8 +25,9 @@ module model_snn_alif #(
 	parameter int V_WIDTH     = 16,
 	parameter int W_WIDTH     = 8,
 	parameter signed [V_WIDTH-1:0] THETA = 64,
-	parameter W1_FILE = "weights_l1.mem",
-	parameter W2_FILE = "weights_l2.mem"
+	parameter WEIGHT_DIR = "../trained_weights/", // relative to hardware/; point at a subfolder for another weight set
+	parameter W1_FILE = {WEIGHT_DIR, "weights_snn_alif_layer1.mem"},
+	parameter W2_FILE = {WEIGHT_DIR, "weights_snn_alif_layer2.mem"}
 ) (
 	input  wire             clk,
 	input  wire             rst,          // active low

@@ -1,3 +1,6 @@
+// Spiking CONVOLUTIONAL Neural Network using LIF neurons
+// SCNN-LIF
+
 `timescale 1ns/1ps
 // Shared-kernel SCNN built from the team's lif_layer and lif modules.
 // One accepted input frame runs through all three layers before the next is accepted.
@@ -12,9 +15,10 @@ module model_scnn_lif #(
     parameter integer WINDOW_LEN = 128,
     parameter integer LEAK_SHIFT = 5,
     parameter signed [15:0] THETA = 16'sd64,
-    parameter W1_FILE = "weights_l1.mem",
-    parameter W2_FILE = "weights_l2.mem",
-    parameter W3_FILE = "weights_l3.mem"
+    parameter WEIGHT_DIR = "../trained_weights/", // relative to hardware/; point at a subfolder for another weight set
+    parameter W1_FILE = {WEIGHT_DIR, "weights_scnn_lif_layer1.mem"},
+    parameter W2_FILE = {WEIGHT_DIR, "weights_scnn_lif_layer2.mem"},
+    parameter W3_FILE = {WEIGHT_DIR, "weights_scnn_lif_layer3.mem"}
 ) (
     input  wire clk, rst_n, sample_valid,
     output wire sample_ready,
