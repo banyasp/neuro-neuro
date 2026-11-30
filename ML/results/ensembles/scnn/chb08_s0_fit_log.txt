@@ -1,0 +1,23 @@
+chb08 validation: 35995 windows (319 seizure), 5.0 h, members scnn
+
+Baselines (each member alone at margin 0, then the fixed rules):
+  scnn                         N =  7: detected 1/1  FA/h 0.40  mean delay 13.0 s
+  pooled                       N =  7: detected 1/1  FA/h 0.40  mean delay 13.0 s
+  any                          N =  7: detected 1/1  FA/h 0.40  mean delay 13.0 s
+
+Choosing among the 2 fixed rules (target FA/h < 0.2)...
+  chosen: pooled = count [scnn<<0] margin   0  N =  7: detected 1/1  FA/h 0.40  mean delay 13.0 s
+  window level: sens 0.677  prec 0.268  FP/h 117.8
+  (1 distinct decision vectors among 2 settings and the member baselines)
+
+Leave one recording out (5 validation recordings): is the selection procedure itself reliable?
+
+  --search fixed: chosen without each recording, then scored on it
+    chb08_13     count [scnn<<0] margin   0                    N =  7: detected 1/1  false alarms  0  delay 13.0 s
+    chb08_14     count [scnn<<0] margin   0                    N =  7: detected 0/0  false alarms  1  delay   -  
+    chb08_15     count [scnn<<0] margin   0                    N =  7: detected 0/0  false alarms  1  delay   -  
+    chb08_16     count [scnn<<0] margin   0                    N =  7: detected 0/0  false alarms  0  delay   -  
+    chb08_17     count [scnn<<0] margin   0                    N =  7: detected 0/0  false alarms  0  delay   -  
+    TOTAL: detected 1/1  FA/h 0.40  mean delay 13.0 s  (1 distinct settings across 5 folds)
+
+wrote /content/drive/MyDrive/ECE662/662 Neuromorph/accumulator-fitting/runs/ensembles/scnn/chb08_accumulator_scnn_s0/results.json and params_int8.npz

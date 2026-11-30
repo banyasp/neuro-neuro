@@ -1,0 +1,30 @@
+chb01 validation: 55718 windows (364 seizure), 7.7 h, members lif, alif, scnn_alif
+
+Baselines (each member alone at margin 0, then the fixed rules):
+  lif                          N =  3: detected 2/2  FA/h 0.13  mean delay 3.2 s
+  alif                         N =  3: detected 2/2  FA/h 0.13  mean delay 2.0 s
+  scnn_alif                    N =  5: detected 2/2  FA/h 0.00  mean delay 7.8 s
+  pooled                       N =  3: detected 2/2  FA/h 0.13  mean delay 3.2 s
+  any                          N =  5: detected 2/2  FA/h 0.00  mean delay 3.0 s
+  majority                     N =  4: detected 2/2  FA/h 0.00  mean delay 5.2 s
+  unanimous                    N =  3: detected 2/2  FA/h 0.00  mean delay 5.2 s
+
+Choosing among the 4 fixed rules (target FA/h < 0.2)...
+  chosen: any = vote  [lif<<0, alif<<0, scnn_alif<<0] margin  -2  N =  5: detected 2/2  FA/h 0.00  mean delay 3.0 s
+  window level: sens 0.893  prec 0.474  FP/h 46.5
+  (7 distinct decision vectors among 4 settings and the member baselines)
+
+Leave one recording out (8 validation recordings): is the selection procedure itself reliable?
+
+  --search fixed: chosen without each recording, then scored on it
+    chb01_18     count [lif<<0, alif<<0, scnn_alif<<0] margin   0 N =  3: detected 1/1  false alarms  0  delay 3.5 s
+    chb01_19     vote  [lif<<0, alif<<0, scnn_alif<<0] margin  -2 N =  5: detected 0/0  false alarms  0  delay   -  
+    chb01_20     vote  [lif<<0, alif<<0, scnn_alif<<0] margin  -2 N =  5: detected 0/0  false alarms  0  delay   -  
+    chb01_21     vote  [lif<<0, alif<<0, scnn_alif<<0] margin  -2 N =  5: detected 1/1  false alarms  0  delay 3.5 s
+    chb01_22     vote  [lif<<0, alif<<0, scnn_alif<<0] margin  -2 N =  5: detected 0/0  false alarms  0  delay   -  
+    chb01_23     vote  [lif<<0, alif<<0, scnn_alif<<0] margin  -2 N =  4: detected 0/0  false alarms  2  delay   -  
+    chb01_24     vote  [lif<<0, alif<<0, scnn_alif<<0] margin  -2 N =  5: detected 0/0  false alarms  0  delay   -  
+    chb01_25     vote  [lif<<0, alif<<0, scnn_alif<<0] margin  -2 N =  5: detected 0/0  false alarms  0  delay   -  
+    TOTAL: detected 2/2  FA/h 0.26  mean delay 3.5 s  (3 distinct settings across 8 folds)
+
+wrote /content/drive/MyDrive/ECE662/662 Neuromorph/accumulator-fitting/runs/ensembles/lif+alif+scnn_alif/chb01_accumulator_lif+alif+scnn_alif_s0/results.json and params_int8.npz
