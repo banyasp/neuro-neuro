@@ -8,7 +8,7 @@ Read **Shared by every model**, then jump to the section for the model you're bu
 section is self-contained. The full bit-level contract (file addressing, test-case descriptions) is
 in that model's `spec.md`.
 
-| Model | Section | Changed from the current handoff folder? |
+| Model | Section | Changed from the random-weight vectors (`handoff/old/`)? |
 |---|---|---|
 | A: LIF | [Model A](#model-a-lif) | yes: `K_LEAK` 5 → **4** |
 | B: ALIF | [Model B](#model-b-alif) | yes: `K_LEAK` 5 → **4** |
@@ -16,7 +16,7 @@ in that model's `spec.md`.
 | C-ALIF: SCNN with ALIF neurons | [Model C-ALIF](#model-c-alif-scnn-with-alif-neurons) | no |
 
 The leak shift is the only change. If `K_LEAK` is a Verilog parameter, the random-weight golden
-vectors you already have still test your math (at k = 5); the trained-weight vectors test the final value.
+vectors in `handoff/old/` still test your math (at k = 5); the trained-weight vectors in `handoff/<model>_final/` test the final value.
 
 ## Shared by every model
 
@@ -38,13 +38,30 @@ vectors you already have still test your math (at k = 5); the trained-weight vec
 
 **Weights are per patient.** The architecture of each model is fixed; each patient gets their own
 weight files (same shapes, same `.mem` format), so switching patients means loading different `.mem`
-files. For demos and verification we use **patient chb01, seed 0**.
+files. Patient **chb01** is the default for demos and verification.
 
-**Trained-weight golden vectors.** Each model's `<model>_final/` folder holds its chb01 trained int8
-weights and two real EEG windows: one that decides seizure (top level) and one non-seizure
-(`background/`). Same file format as the folders you have; its `reference_*.py` re-checks every case.
-For every final run, the integer reference matched the trained model on 500 of 500 checked validation
-windows (0 mismatches), as it did for all 182 int8 runs.
+**Trained-weight golden vectors, one folder per patient.** Each model has a `<model>_final/` folder
+with one subfolder per patient (all seed 0):
+
+```
+handoff/lif_final/         (Model A)
+handoff/alif_final/        (Model B)
+handoff/scnn_lif_final/    (Model C)
+handoff/scnn_alif_final/   (Model C-ALIF)
+    each with: patient_chb01/  patient_chb03/  patient_chb05/  patient_chb08/  patient_chb10/
+```
+
+`handoff/old/` holds the earlier random-weight golden vectors (extra edge cases such as
+`saturation/` and `dense/`, generated at k = 5).
+
+Each `patient_chbXX/` holds that patient's trained int8 weights (`weights_*.mem`) and two real EEG
+windows from that patient's validation recordings: one that decides seizure (top level of the
+folder) and one non-seizure (`background/`, same weights). Same file format as the folders you have;
+its `spec.md` names the recording and start sample of each window, and its `reference_*.py`
+re-checks every case. All 20 folders pass, every one has a seizure (1) and a background (0) case,
+and the weights match the trained runs exactly. For every final run, the integer reference matched
+the trained model on 500 of 500 checked validation windows (0 mismatches), as it did for all 182
+int8 runs.
 
 **Cycle estimates** below assume one adder doing one add per cycle, so cycles per window ≈ adds per
 window. "Worst case" assumes at most one of UP/DOWN per channel per step (true for the encoder).
@@ -61,7 +78,7 @@ delta-encoder threshold (alpha = 0.3).
 
 Fully connected spiking network, **46 → 64 → 2**, LIF neurons in both layers.
 
-**Files:** spec `handoff/lif/spec.md`. Trained vectors `handoff/lif_final/` (from run `chb01_lif_s0_leak_shift4`).
+**Files:** spec `handoff/lif_final/patient_chbXX/spec.md` (random-weight extra cases: `handoff/old/lif/`). Trained vectors `handoff/lif_final/patient_chbXX/` (from runs `chbXX_lif_s0_leak_shift4`).
 
 ### Parameters
 
@@ -109,7 +126,7 @@ Same network as Model A (**46 → 64 → 2**, fully connected), but the **64 hid
 each has an adaptive threshold that rises every time it fires and decays back. The output layer is
 plain LIF.
 
-**Files:** spec `handoff/alif/spec.md`. Trained vectors `handoff/alif_final/` (from run `chb01_alif_s0_leak_shift4`).
+**Files:** spec `handoff/alif_final/patient_chbXX/spec.md` (random-weight extra cases: `handoff/old/alif/`). Trained vectors `handoff/alif_final/patient_chbXX/` (from runs `chbXX_alif_s0_leak_shift4`).
 
 ### Parameters
 
@@ -166,8 +183,8 @@ Spiking convolutional network, EEGNet-style:
 (8 filters × 2 = 16 LIF) → layer 3 output (2 LIF)**. The temporal convolution is built as delayed
 synapses over a spike-history buffer.
 
-**Files:** spec `handoff/scnn/spec.md` (full addressing; includes a `taps/` test case for the tap
-mapping). Trained vectors `handoff/scnn_final/` (from run `chb01_scnn_s0_leak_shift4`).
+**Files:** spec `handoff/scnn_lif_final/patient_chbXX/spec.md` (random-weight extra cases, including a `taps/` case for the tap
+mapping: `handoff/old/scnn/`). Trained vectors `handoff/scnn_lif_final/patient_chbXX/` (from runs `chbXX_scnn_s0_leak_shift4`).
 
 ### Parameters
 
@@ -238,9 +255,9 @@ Layer-1 neuron `(ch, f)` is index `n = ch*8 + f` in every trace.
 
 **Exactly Model C's network** (same layers, taps, dilations, addressing, add order and weight
 shapes), but the **hidden layers (layer 1 and layer 2) are ALIF** neurons, as in Model B. The output
-layer stays plain LIF. **Nothing changed** from the current `handoff/scnn_alif/` folder.
+layer stays plain LIF. **Nothing changed** from the random-weight vectors in `handoff/old/scnn_alif/`.
 
-**Files:** spec `handoff/scnn_alif/spec.md`. Trained vectors `handoff/scnn_alif_final/` (from run `chb01_scnn_alif_s0`).
+**Files:** spec `handoff/scnn_alif_final/patient_chbXX/spec.md` (random-weight extra cases: `handoff/old/scnn_alif/`). Trained vectors `handoff/scnn_alif_final/patient_chbXX/` (from runs `chbXX_scnn_alif_s0`).
 
 ### Parameters
 
