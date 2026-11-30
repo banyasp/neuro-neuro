@@ -1,0 +1,28 @@
+chb01 validation: 55718 windows (364 seizure), 7.7 h, members lif, scnn
+
+Baselines (each member alone at margin 0, then the fixed rules):
+  lif                          N =  3: detected 2/2  FA/h 0.13  mean delay 3.2 s
+  scnn                         N =  3: detected 2/2  FA/h 0.00  mean delay 7.0 s
+  pooled                       N =  3: detected 2/2  FA/h 0.00  mean delay 4.8 s
+  any                          N =  4: detected 2/2  FA/h 0.00  mean delay 5.0 s
+  majority                     N =  2: detected 2/2  FA/h 0.13  mean delay 6.5 s
+
+Choosing among the 3 fixed rules (target FA/h < 0.2)...
+  chosen: pooled = count [lif<<0, scnn<<0] margin   0  N =  3: detected 2/2  FA/h 0.00  mean delay 4.8 s
+  window level: sens 0.753  prec 0.859  FP/h 5.8
+  (5 distinct decision vectors among 3 settings and the member baselines)
+
+Leave one recording out (8 validation recordings): is the selection procedure itself reliable?
+
+  --search fixed: chosen without each recording, then scored on it
+    chb01_18     count [lif<<0, scnn<<0] margin   0            N =  3: detected 1/1  false alarms  0  delay 3.5 s
+    chb01_19     count [lif<<0, scnn<<0] margin   0            N =  3: detected 0/0  false alarms  0  delay   -  
+    chb01_20     count [lif<<0, scnn<<0] margin   0            N =  3: detected 0/0  false alarms  0  delay   -  
+    chb01_21     count [lif<<0, scnn<<0] margin   0            N =  3: detected 1/1  false alarms  0  delay 6.0 s
+    chb01_22     count [lif<<0, scnn<<0] margin   0            N =  3: detected 0/0  false alarms  0  delay   -  
+    chb01_23     count [lif<<0, scnn<<0] margin   0            N =  2: detected 0/0  false alarms  3  delay   -  
+    chb01_24     count [lif<<0, scnn<<0] margin   0            N =  3: detected 0/0  false alarms  0  delay   -  
+    chb01_25     vote  [lif<<0, scnn<<0] margin  -1            N =  3: detected 0/0  false alarms  1  delay   -  
+    TOTAL: detected 2/2  FA/h 0.52  mean delay 4.8 s  (3 distinct settings across 8 folds)
+
+wrote /content/drive/MyDrive/ECE662/662 Neuromorph/accumulator-fitting/runs/ensembles/lif+scnn/chb01_accumulator_lif+scnn_s0/results.json and params_int8.npz

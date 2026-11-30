@@ -1,0 +1,630 @@
+{
+  "patient": "chb03",
+  "members": [
+    "lif",
+    "alif",
+    "scnn_alif"
+  ],
+  "member_runs": [
+    "/content/drive/MyDrive/ECE662/662 Neuromorph/accumulator-fitting/runs/chb03_lif_s1_leak_shift4",
+    "/content/drive/MyDrive/ECE662/662 Neuromorph/accumulator-fitting/runs/chb03_alif_s1_leak_shift4",
+    "/content/drive/MyDrive/ECE662/662 Neuromorph/accumulator-fitting/runs/chb03_scnn_alif_s1"
+  ],
+  "seed": 1,
+  "config": {
+    "fs": 128,
+    "n_channels": 23,
+    "delta_alpha": 0.3,
+    "window_len": 128,
+    "window_step": 64,
+    "n_inputs": 6,
+    "weight_bits": 8,
+    "mem_bits": 16,
+    "seed": 0,
+    "members": [
+      "lif",
+      "alif",
+      "scnn_alif"
+    ],
+    "n_members": 3,
+    "n_outputs": 2,
+    "count_bits": 8,
+    "max_shift": 3
+  },
+  "args": {
+    "patient": "chb03",
+    "members": [
+      "lif",
+      "alif",
+      "scnn_alif"
+    ],
+    "member_runs": [
+      "/content/drive/MyDrive/ECE662/662 Neuromorph/accumulator-fitting/runs/chb03_lif_s1_leak_shift4",
+      "/content/drive/MyDrive/ECE662/662 Neuromorph/accumulator-fitting/runs/chb03_alif_s1_leak_shift4",
+      "/content/drive/MyDrive/ECE662/662 Neuromorph/accumulator-fitting/runs/chb03_scnn_alif_s1"
+    ],
+    "seed": 1,
+    "cache": "/content/drive/MyDrive/ECE662/662 Neuromorph/accumulator-fitting/cache",
+    "out": "/content/drive/MyDrive/ECE662/662 Neuromorph/accumulator-fitting/runs/ensembles/lif+alif+scnn_alif",
+    "search": "fixed",
+    "modes": [
+      "count",
+      "vote"
+    ],
+    "max_shift": 3,
+    "margins": [
+      -4,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "l2": 0.001,
+    "cv": true,
+    "test": false,
+    "min_fa_gain": 2,
+    "force": false
+  },
+  "val_hours": 11.0,
+  "chosen": {
+    "setting": "count [lif<<0, alif<<0, scnn_alif<<0] margin   0",
+    "mode": 0,
+    "shift": [
+      0,
+      0,
+      0
+    ],
+    "margin": 0,
+    "window": {
+      "tp": 32,
+      "fp": 24,
+      "fn": 61,
+      "tn": 79072,
+      "sensitivity": 0.34408602150537637,
+      "specificity": 0.9996965712551835,
+      "precision": 0.5714285714285714,
+      "f1": 0.42953020134228187,
+      "fp_per_hour": 2.1818181818181817
+    },
+    "alarm": {
+      "margin": 0,
+      "n_consec": 2,
+      "seizures": 1,
+      "annotated_seizures": 1,
+      "detected": 1,
+      "sensitivity": 1.0,
+      "false_alarms": 0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "fa_per_hour": 0.0,
+      "mean_delay_s": 1.0,
+      "median_delay_s": 1.0,
+      "max_delay_s": 1.0
+    },
+    "rule": "pooled",
+    "alarm_n": 2
+  },
+  "selection": {
+    "best_fixed": "pooled",
+    "weights_accepted": false,
+    "reason": "--search fixed"
+  },
+  "baselines": {
+    "lif": {
+      "window": {
+        "tp": 44,
+        "fp": 102,
+        "fn": 49,
+        "tn": 78994,
+        "sensitivity": 0.4731182795698925,
+        "specificity": 0.9987104278345302,
+        "precision": 0.3013698630136986,
+        "f1": 0.3682008368200837,
+        "fp_per_hour": 9.272727272727273
+      },
+      "alarm": {
+        "margin": 0,
+        "n_consec": 3,
+        "seizures": 1,
+        "annotated_seizures": 1,
+        "detected": 1,
+        "sensitivity": 1.0,
+        "false_alarms": 0,
+        "precision": 1.0,
+        "f1": 1.0,
+        "fa_per_hour": 0.0,
+        "mean_delay_s": 2.0,
+        "median_delay_s": 2.0,
+        "max_delay_s": 2.0
+      }
+    },
+    "alif": {
+      "window": {
+        "tp": 28,
+        "fp": 45,
+        "fn": 65,
+        "tn": 79051,
+        "sensitivity": 0.3010752688172043,
+        "specificity": 0.9994310711034692,
+        "precision": 0.3835616438356164,
+        "f1": 0.3373493975903614,
+        "fp_per_hour": 4.090909090909091
+      },
+      "alarm": {
+        "margin": 0,
+        "n_consec": 2,
+        "seizures": 1,
+        "annotated_seizures": 1,
+        "detected": 1,
+        "sensitivity": 1.0,
+        "false_alarms": 2,
+        "precision": 0.3333333333333333,
+        "f1": 0.5,
+        "fa_per_hour": 0.18181818181818182,
+        "mean_delay_s": 1.0,
+        "median_delay_s": 1.0,
+        "max_delay_s": 1.0
+      }
+    },
+    "scnn_alif": {
+      "window": {
+        "tp": 39,
+        "fp": 130,
+        "fn": 54,
+        "tn": 78966,
+        "sensitivity": 0.41935483870967744,
+        "specificity": 0.9983564276322444,
+        "precision": 0.23076923076923078,
+        "f1": 0.29770992366412213,
+        "fp_per_hour": 11.818181818181818
+      },
+      "alarm": {
+        "margin": 0,
+        "n_consec": 3,
+        "seizures": 1,
+        "annotated_seizures": 1,
+        "detected": 1,
+        "sensitivity": 1.0,
+        "false_alarms": 0,
+        "precision": 1.0,
+        "f1": 1.0,
+        "fa_per_hour": 0.0,
+        "mean_delay_s": 2.5,
+        "median_delay_s": 2.5,
+        "max_delay_s": 2.5
+      }
+    },
+    "pooled": {
+      "setting": "count [lif<<0, alif<<0, scnn_alif<<0] margin   0",
+      "mode": 0,
+      "shift": [
+        0,
+        0,
+        0
+      ],
+      "margin": 0,
+      "window": {
+        "tp": 32,
+        "fp": 24,
+        "fn": 61,
+        "tn": 79072,
+        "sensitivity": 0.34408602150537637,
+        "specificity": 0.9996965712551835,
+        "precision": 0.5714285714285714,
+        "f1": 0.42953020134228187,
+        "fp_per_hour": 2.1818181818181817
+      },
+      "alarm": {
+        "margin": 0,
+        "n_consec": 2,
+        "seizures": 1,
+        "annotated_seizures": 1,
+        "detected": 1,
+        "sensitivity": 1.0,
+        "false_alarms": 0,
+        "precision": 1.0,
+        "f1": 1.0,
+        "fa_per_hour": 0.0,
+        "mean_delay_s": 1.0,
+        "median_delay_s": 1.0,
+        "max_delay_s": 1.0
+      },
+      "rule": "pooled"
+    },
+    "any": {
+      "setting": "vote  [lif<<0, alif<<0, scnn_alif<<0] margin  -2",
+      "mode": 1,
+      "shift": [
+        0,
+        0,
+        0
+      ],
+      "margin": -2,
+      "window": {
+        "tp": 59,
+        "fp": 240,
+        "fn": 34,
+        "tn": 78856,
+        "sensitivity": 0.6344086021505376,
+        "specificity": 0.9969657125518357,
+        "precision": 0.19732441471571907,
+        "f1": 0.3010204081632653,
+        "fp_per_hour": 21.818181818181817
+      },
+      "alarm": {
+        "margin": -2,
+        "n_consec": 3,
+        "seizures": 1,
+        "annotated_seizures": 1,
+        "detected": 1,
+        "sensitivity": 1.0,
+        "false_alarms": 0,
+        "precision": 1.0,
+        "f1": 1.0,
+        "fa_per_hour": 0.0,
+        "mean_delay_s": 1.5,
+        "median_delay_s": 1.5,
+        "max_delay_s": 1.5
+      },
+      "rule": "any"
+    },
+    "majority": {
+      "setting": "vote  [lif<<0, alif<<0, scnn_alif<<0] margin   0",
+      "mode": 1,
+      "shift": [
+        0,
+        0,
+        0
+      ],
+      "margin": 0,
+      "window": {
+        "tp": 34,
+        "fp": 29,
+        "fn": 59,
+        "tn": 79067,
+        "sensitivity": 0.3655913978494624,
+        "specificity": 0.9996333569333469,
+        "precision": 0.5396825396825397,
+        "f1": 0.4358974358974359,
+        "fp_per_hour": 2.6363636363636362
+      },
+      "alarm": {
+        "margin": 0,
+        "n_consec": 2,
+        "seizures": 1,
+        "annotated_seizures": 1,
+        "detected": 1,
+        "sensitivity": 1.0,
+        "false_alarms": 1,
+        "precision": 0.5,
+        "f1": 0.6666666666666666,
+        "fa_per_hour": 0.09090909090909091,
+        "mean_delay_s": 1.5,
+        "median_delay_s": 1.5,
+        "max_delay_s": 1.5
+      },
+      "rule": "majority"
+    },
+    "unanimous": {
+      "setting": "vote  [lif<<0, alif<<0, scnn_alif<<0] margin   2",
+      "mode": 1,
+      "shift": [
+        0,
+        0,
+        0
+      ],
+      "margin": 2,
+      "window": {
+        "tp": 18,
+        "fp": 8,
+        "fn": 75,
+        "tn": 79088,
+        "sensitivity": 0.1935483870967742,
+        "specificity": 0.9998988570850612,
+        "precision": 0.6923076923076923,
+        "f1": 0.3025210084033613,
+        "fp_per_hour": 0.7272727272727273
+      },
+      "alarm": {
+        "margin": 2,
+        "n_consec": 1,
+        "seizures": 1,
+        "annotated_seizures": 1,
+        "detected": 1,
+        "sensitivity": 1.0,
+        "false_alarms": 1,
+        "precision": 0.5,
+        "f1": 0.6666666666666666,
+        "fa_per_hour": 0.09090909090909091,
+        "mean_delay_s": 1.5,
+        "median_delay_s": 1.5,
+        "max_delay_s": 1.5
+      },
+      "rule": "unanimous"
+    }
+  },
+  "search": "fixed",
+  "logistic": {},
+  "top": [
+    {
+      "setting": "count [lif<<0, alif<<0, scnn_alif<<0] margin   0",
+      "mode": 0,
+      "shift": [
+        0,
+        0,
+        0
+      ],
+      "margin": 0,
+      "window": {
+        "tp": 32,
+        "fp": 24,
+        "fn": 61,
+        "tn": 79072,
+        "sensitivity": 0.34408602150537637,
+        "specificity": 0.9996965712551835,
+        "precision": 0.5714285714285714,
+        "f1": 0.42953020134228187,
+        "fp_per_hour": 2.1818181818181817
+      },
+      "alarm": {
+        "margin": 0,
+        "n_consec": 2,
+        "seizures": 1,
+        "annotated_seizures": 1,
+        "detected": 1,
+        "sensitivity": 1.0,
+        "false_alarms": 0,
+        "precision": 1.0,
+        "f1": 1.0,
+        "fa_per_hour": 0.0,
+        "mean_delay_s": 1.0,
+        "median_delay_s": 1.0,
+        "max_delay_s": 1.0
+      },
+      "rule": "pooled"
+    },
+    {
+      "setting": "vote  [lif<<0, alif<<0, scnn_alif<<0] margin   2",
+      "mode": 1,
+      "shift": [
+        0,
+        0,
+        0
+      ],
+      "margin": 2,
+      "window": {
+        "tp": 18,
+        "fp": 8,
+        "fn": 75,
+        "tn": 79088,
+        "sensitivity": 0.1935483870967742,
+        "specificity": 0.9998988570850612,
+        "precision": 0.6923076923076923,
+        "f1": 0.3025210084033613,
+        "fp_per_hour": 0.7272727272727273
+      },
+      "alarm": {
+        "margin": 2,
+        "n_consec": 1,
+        "seizures": 1,
+        "annotated_seizures": 1,
+        "detected": 1,
+        "sensitivity": 1.0,
+        "false_alarms": 1,
+        "precision": 0.5,
+        "f1": 0.6666666666666666,
+        "fa_per_hour": 0.09090909090909091,
+        "mean_delay_s": 1.5,
+        "median_delay_s": 1.5,
+        "max_delay_s": 1.5
+      },
+      "rule": "unanimous"
+    },
+    {
+      "setting": "vote  [lif<<0, alif<<0, scnn_alif<<0] margin   0",
+      "mode": 1,
+      "shift": [
+        0,
+        0,
+        0
+      ],
+      "margin": 0,
+      "window": {
+        "tp": 34,
+        "fp": 29,
+        "fn": 59,
+        "tn": 79067,
+        "sensitivity": 0.3655913978494624,
+        "specificity": 0.9996333569333469,
+        "precision": 0.5396825396825397,
+        "f1": 0.4358974358974359,
+        "fp_per_hour": 2.6363636363636362
+      },
+      "alarm": {
+        "margin": 0,
+        "n_consec": 2,
+        "seizures": 1,
+        "annotated_seizures": 1,
+        "detected": 1,
+        "sensitivity": 1.0,
+        "false_alarms": 1,
+        "precision": 0.5,
+        "f1": 0.6666666666666666,
+        "fa_per_hour": 0.09090909090909091,
+        "mean_delay_s": 1.5,
+        "median_delay_s": 1.5,
+        "max_delay_s": 1.5
+      },
+      "rule": "majority"
+    },
+    {
+      "setting": "vote  [lif<<0, alif<<0, scnn_alif<<0] margin  -2",
+      "mode": 1,
+      "shift": [
+        0,
+        0,
+        0
+      ],
+      "margin": -2,
+      "window": {
+        "tp": 59,
+        "fp": 240,
+        "fn": 34,
+        "tn": 78856,
+        "sensitivity": 0.6344086021505376,
+        "specificity": 0.9969657125518357,
+        "precision": 0.19732441471571907,
+        "f1": 0.3010204081632653,
+        "fp_per_hour": 21.818181818181817
+      },
+      "alarm": {
+        "margin": -2,
+        "n_consec": 3,
+        "seizures": 1,
+        "annotated_seizures": 1,
+        "detected": 1,
+        "sensitivity": 1.0,
+        "false_alarms": 0,
+        "precision": 1.0,
+        "f1": 1.0,
+        "fa_per_hour": 0.0,
+        "mean_delay_s": 1.5,
+        "median_delay_s": 1.5,
+        "max_delay_s": 1.5
+      },
+      "rule": "any"
+    }
+  ],
+  "n_settings": 4,
+  "cv": {
+    "fixed": {
+      "folds": [
+        {
+          "recording": "chb03_24",
+          "chosen": "count [lif<<0, alif<<0, scnn_alif<<0] margin   0",
+          "n": 2,
+          "hours": 1.0,
+          "seizures": 0,
+          "detected": 0,
+          "false_alarms": 0,
+          "mean_delay_s": null
+        },
+        {
+          "recording": "chb03_25",
+          "chosen": "count [lif<<0, alif<<0, scnn_alif<<0] margin   0",
+          "n": 2,
+          "hours": 1.0,
+          "seizures": 0,
+          "detected": 0,
+          "false_alarms": 0,
+          "mean_delay_s": null
+        },
+        {
+          "recording": "chb03_26",
+          "chosen": "count [lif<<0, alif<<0, scnn_alif<<0] margin   0",
+          "n": 2,
+          "hours": 1.0,
+          "seizures": 0,
+          "detected": 0,
+          "false_alarms": 0,
+          "mean_delay_s": null
+        },
+        {
+          "recording": "chb03_27",
+          "chosen": "count [lif<<0, alif<<0, scnn_alif<<0] margin   0",
+          "n": 1,
+          "hours": 1.0,
+          "seizures": 0,
+          "detected": 0,
+          "false_alarms": 4,
+          "mean_delay_s": null
+        },
+        {
+          "recording": "chb03_28",
+          "chosen": "count [lif<<0, alif<<0, scnn_alif<<0] margin   0",
+          "n": 2,
+          "hours": 1.0,
+          "seizures": 0,
+          "detected": 0,
+          "false_alarms": 0,
+          "mean_delay_s": null
+        },
+        {
+          "recording": "chb03_29",
+          "chosen": "count [lif<<0, alif<<0, scnn_alif<<0] margin   0",
+          "n": 2,
+          "hours": 1.0,
+          "seizures": 0,
+          "detected": 0,
+          "false_alarms": 0,
+          "mean_delay_s": null
+        },
+        {
+          "recording": "chb03_30",
+          "chosen": "count [lif<<0, alif<<0, scnn_alif<<0] margin   0",
+          "n": 2,
+          "hours": 1.0,
+          "seizures": 0,
+          "detected": 0,
+          "false_alarms": 0,
+          "mean_delay_s": null
+        },
+        {
+          "recording": "chb03_31",
+          "chosen": "count [lif<<0, alif<<0, scnn_alif<<0] margin   0",
+          "n": 2,
+          "hours": 1.0,
+          "seizures": 0,
+          "detected": 0,
+          "false_alarms": 0,
+          "mean_delay_s": null
+        },
+        {
+          "recording": "chb03_32",
+          "chosen": "count [lif<<0, alif<<0, scnn_alif<<0] margin   0",
+          "n": 2,
+          "hours": 1.0,
+          "seizures": 0,
+          "detected": 0,
+          "false_alarms": 0,
+          "mean_delay_s": null
+        },
+        {
+          "recording": "chb03_33",
+          "chosen": "count [lif<<0, alif<<0, scnn_alif<<0] margin   0",
+          "n": 2,
+          "hours": 1.0,
+          "seizures": 0,
+          "detected": 0,
+          "false_alarms": 0,
+          "mean_delay_s": null
+        },
+        {
+          "recording": "chb03_34",
+          "chosen": "count [lif<<0, alif<<0, scnn_alif<<0] margin   0",
+          "n": 2,
+          "hours": 1.0,
+          "seizures": 1,
+          "detected": 1,
+          "false_alarms": 0,
+          "mean_delay_s": 1.0
+        }
+      ],
+      "total": {
+        "seizures": 1,
+        "detected": 1,
+        "sensitivity": 1.0,
+        "false_alarms": 4,
+        "hours": 11.0,
+        "fa_per_hour": 0.36363636363636365,
+        "distinct_settings": 2,
+        "mean_delay_s": 1.0
+      }
+    }
+  }
+}

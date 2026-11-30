@@ -1,0 +1,27 @@
+chb08 validation: 35995 windows (319 seizure), 5.0 h, members alif, scnn, scnn_alif
+
+Baselines (each member alone at margin 0, then the fixed rules):
+  alif                         N = 10: detected 1/1  FA/h 0.00  mean delay 18.5 s
+  scnn                         N =  8: detected 1/1  FA/h 0.00  mean delay 15.5 s
+  scnn_alif                    N =  7: detected 1/1  FA/h 0.20  mean delay 13.0 s
+  pooled                       N =  6: detected 1/1  FA/h 0.20  mean delay 12.5 s
+  any                          N =  9: detected 1/1  FA/h 0.20  mean delay 12.5 s
+  majority                     N = 10: detected 1/1  FA/h 0.00  mean delay 16.5 s
+  unanimous                    N =  8: detected 1/1  FA/h 0.00  mean delay 17.5 s
+
+Choosing among the 4 fixed rules (target FA/h < 0.2)...
+  chosen: majority = vote  [alif<<0, scnn<<0, scnn_alif<<0] margin   0  N = 10: detected 1/1  FA/h 0.00  mean delay 16.5 s
+  window level: sens 0.708  prec 0.443  FP/h 56.8
+  (7 distinct decision vectors among 4 settings and the member baselines)
+
+Leave one recording out (5 validation recordings): is the selection procedure itself reliable?
+
+  --search fixed: chosen without each recording, then scored on it
+    chb08_13     vote  [alif<<0, scnn<<0, scnn_alif<<0] margin   2 N =  8: detected 1/1  false alarms  0  delay 17.5 s
+    chb08_14     vote  [alif<<0, scnn<<0, scnn_alif<<0] margin   0 N = 10: detected 0/0  false alarms  0  delay   -  
+    chb08_15     vote  [alif<<0, scnn<<0, scnn_alif<<0] margin  -2 N =  6: detected 0/0  false alarms  3  delay   -  
+    chb08_16     vote  [alif<<0, scnn<<0, scnn_alif<<0] margin   0 N = 10: detected 0/0  false alarms  0  delay   -  
+    chb08_17     vote  [alif<<0, scnn<<0, scnn_alif<<0] margin   0 N = 10: detected 0/0  false alarms  0  delay   -  
+    TOTAL: detected 1/1  FA/h 0.60  mean delay 17.5 s  (3 distinct settings across 5 folds)
+
+wrote /content/drive/MyDrive/ECE662/662 Neuromorph/accumulator-fitting/runs/ensembles/alif+scnn+scnn_alif/chb08_accumulator_alif+scnn+scnn_alif_s1/results.json and params_int8.npz
