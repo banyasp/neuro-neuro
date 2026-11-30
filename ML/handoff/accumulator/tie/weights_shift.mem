@@ -1,0 +1,4 @@
+// weights_shift: int8 [3][1], 3 words, addr = i*1 + j
+00
+01
+00
