@@ -1,0 +1,25 @@
+chb08 validation: 35995 windows (319 seizure), 5.0 h, members lif, alif
+
+Baselines (each member alone at margin 0, then the fixed rules):
+  lif                          N =  6: detected 1/1  FA/h 0.00  mean delay 13.0 s
+  alif                         N = 10: detected 1/1  FA/h 0.00  mean delay 18.5 s
+  pooled                       N = 10: detected 1/1  FA/h 0.00  mean delay 18.5 s
+  any                          N = 10: detected 1/1  FA/h 0.00  mean delay 13.0 s
+  majority                     N =  6: detected 1/1  FA/h 0.00  mean delay 17.0 s
+
+Choosing among the 3 fixed rules (target FA/h < 0.2)...
+  chosen: any = vote  [lif<<0, alif<<0] margin  -1  N = 10: detected 1/1  FA/h 0.00  mean delay 13.0 s
+  window level: sens 0.752  prec 0.333  FP/h 96.2
+  (5 distinct decision vectors among 3 settings and the member baselines)
+
+Leave one recording out (5 validation recordings): is the selection procedure itself reliable?
+
+  --search fixed: chosen without each recording, then scored on it
+    chb08_13     vote  [lif<<0, alif<<0] margin   1            N =  6: detected 1/1  false alarms  0  delay 17.0 s
+    chb08_14     vote  [lif<<0, alif<<0] margin  -1            N = 10: detected 0/0  false alarms  0  delay   -  
+    chb08_15     vote  [lif<<0, alif<<0] margin  -1            N =  6: detected 0/0  false alarms  1  delay   -  
+    chb08_16     vote  [lif<<0, alif<<0] margin  -1            N = 10: detected 0/0  false alarms  0  delay   -  
+    chb08_17     vote  [lif<<0, alif<<0] margin  -1            N = 10: detected 0/0  false alarms  0  delay   -  
+    TOTAL: detected 1/1  FA/h 0.20  mean delay 17.0 s  (3 distinct settings across 5 folds)
+
+wrote /content/drive/MyDrive/ECE662/662 Neuromorph/accumulator-fitting/runs/ensembles/lif+alif/chb08_accumulator_lif+alif_s1/results.json and params_int8.npz

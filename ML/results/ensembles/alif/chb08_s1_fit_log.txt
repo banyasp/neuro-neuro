@@ -1,0 +1,35 @@
+chb08 validation: 35995 windows (319 seizure), 5.0 h, members alif
+
+Baselines (each member alone at margin 0, then the fixed rules):
+  alif                         N = 10: detected 1/1  FA/h 0.00  mean delay 18.5 s
+  pooled                       N = 10: detected 1/1  FA/h 0.00  mean delay 18.5 s
+  any                          N = 10: detected 1/1  FA/h 0.00  mean delay 18.5 s
+
+Choosing among the 2 fixed rules (target FA/h < 0.2)...
+  chosen: pooled = count [alif<<0] margin   0  N = 10: detected 1/1  FA/h 0.00  mean delay 18.5 s
+  window level: sens 0.702  prec 0.393  FP/h 69.2
+  (1 distinct decision vectors among 2 settings and the member baselines)
+
+Leave one recording out (5 validation recordings): is the selection procedure itself reliable?
+
+  --search fixed: chosen without each recording, then scored on it
+    chb08_13     count [alif<<0] margin   0                    N = 10: detected 1/1  false alarms  0  delay 18.5 s
+    chb08_14     count [alif<<0] margin   0                    N = 10: detected 0/0  false alarms  0  delay   -  
+    chb08_15     count [alif<<0] margin   0                    N =  6: detected 0/0  false alarms  1  delay   -  
+    chb08_16     count [alif<<0] margin   0                    N = 10: detected 0/0  false alarms  0  delay   -  
+    chb08_17     count [alif<<0] margin   0                    N = 10: detected 0/0  false alarms  0  delay   -  
+    TOTAL: detected 1/1  FA/h 0.20  mean delay 18.5 s  (2 distinct settings across 5 folds)
+Traceback (most recent call last):
+  File "/content/drive/.shortcut-targets-by-id/1uEkt77FV4g1-8kk_l-Q2G3AoUnvwR7GU/662 Neuromorph/accumulator-fitting/neuro-neuro/ML/fit_accumulator.py", line 490, in <module>
+  File "/content/drive/.shortcut-targets-by-id/1uEkt77FV4g1-8kk_l-Q2G3AoUnvwR7GU/662 Neuromorph/accumulator-fitting/neuro-neuro/ML/fit_accumulator.py", line 486, in main
+  File "/content/drive/.shortcut-targets-by-id/1uEkt77FV4g1-8kk_l-Q2G3AoUnvwR7GU/662 Neuromorph/accumulator-fitting/neuro-neuro/ML/fit_accumulator.py", line 454, in fit
+  File "/usr/lib/python3.13/pathlib/_local.py", line 555, in write_text
+    return PathBase.write_text(self, data, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_abc.py", line 651, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/content/drive/MyDrive/ECE662/662 Neuromorph/accumulator-fitting/runs/ensembles/alif/chb08_accumulator_alif_s1/results.json'

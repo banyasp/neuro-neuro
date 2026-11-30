@@ -1,0 +1,25 @@
+chb05 validation: 35995 windows (239 seizure), 5.0 h, members scnn, scnn_alif
+
+Baselines (each member alone at margin 0, then the fixed rules):
+  scnn                         N =  4: detected 1/1  FA/h 0.00  mean delay 36.0 s
+  scnn_alif                    N =  7: detected 1/1  FA/h 0.00  mean delay 28.0 s
+  pooled                       N =  4: detected 1/1  FA/h 0.00  mean delay 28.5 s
+  any                          N =  7: detected 1/1  FA/h 0.00  mean delay 28.0 s
+  majority                     N =  4: detected 1/1  FA/h 0.00  mean delay 36.0 s
+
+Choosing among the 3 fixed rules (target FA/h < 0.2)...
+  chosen: any = vote  [scnn<<0, scnn_alif<<0] margin  -1  N =  7: detected 1/1  FA/h 0.00  mean delay 28.0 s
+  window level: sens 0.837  prec 0.255  FP/h 117.0
+  (5 distinct decision vectors among 3 settings and the member baselines)
+
+Leave one recording out (5 validation recordings): is the selection procedure itself reliable?
+
+  --search fixed: chosen without each recording, then scored on it
+    chb05_17     vote  [scnn<<0, scnn_alif<<0] margin   1      N =  3: detected 1/1  false alarms  2  delay 35.5 s
+    chb05_18     vote  [scnn<<0, scnn_alif<<0] margin  -1      N =  7: detected 0/0  false alarms  0  delay   -  
+    chb05_19     vote  [scnn<<0, scnn_alif<<0] margin  -1      N =  7: detected 0/0  false alarms  0  delay   -  
+    chb05_20     vote  [scnn<<0, scnn_alif<<0] margin  -1      N =  7: detected 0/0  false alarms  0  delay   -  
+    chb05_21     vote  [scnn<<0, scnn_alif<<0] margin  -1      N =  6: detected 0/0  false alarms  1  delay   -  
+    TOTAL: detected 1/1  FA/h 0.60  mean delay 35.5 s  (3 distinct settings across 5 folds)
+
+wrote /content/drive/MyDrive/ECE662/662 Neuromorph/accumulator-fitting/runs/ensembles/scnn+scnn_alif/chb05_accumulator_scnn+scnn_alif_s1/results.json and params_int8.npz
