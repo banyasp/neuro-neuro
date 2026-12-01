@@ -1,0 +1,30 @@
+{
+  "setting": "vote  [lif<<0, alif<<0] margin   1",
+  "hours": 4.0,
+  "window": {
+    "tp": 57,
+    "fp": 6,
+    "fn": 175,
+    "tn": 28558,
+    "sensitivity": 0.24568965517241378,
+    "specificity": 0.9997899453858003,
+    "precision": 0.9047619047619048,
+    "f1": 0.3864406779661017,
+    "fp_per_hour": 1.5
+  },
+  "alarm": {
+    "margin": 1,
+    "n_consec": 2,
+    "seizures": 2,
+    "annotated_seizures": 2,
+    "detected": 2,
+    "sensitivity": 1.0,
+    "false_alarms": 0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "fa_per_hour": 0.0,
+    "mean_delay_s": 1.75,
+    "median_delay_s": 1.75,
+    "max_delay_s": 2.0
+  }
+}

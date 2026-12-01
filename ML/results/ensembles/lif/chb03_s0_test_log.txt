@@ -1,0 +1,2 @@
+TEST (4.0 h), count [lif<<0] margin   0: N =  3: detected 2/2  FA/h 0.00  mean delay 2.2 s
+wrote /content/drive/MyDrive/ECE662/662 Neuromorph/accumulator-fitting/runs/ensembles/lif/chb03_accumulator_lif_s0/test_results.json

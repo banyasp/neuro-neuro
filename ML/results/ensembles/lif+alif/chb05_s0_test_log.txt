@@ -1,0 +1,2 @@
+TEST (18.0 h), vote  [lif<<0, alif<<0] margin   1: N =  3: detected 1/1  FA/h 0.17  mean delay 16.5 s
+wrote /content/drive/MyDrive/ECE662/662 Neuromorph/accumulator-fitting/runs/ensembles/lif+alif/chb05_accumulator_lif+alif_s0/test_results.json
