@@ -1,0 +1,26 @@
+{
+  "fit_run": "chb05_accumulator_lif+alif+scnn_s0",
+  "patient": "chb05",
+  "seed": 0,
+  "members_in_bus_order": [
+    "lif",
+    "alif",
+    "scnn"
+  ],
+  "member_runs": [
+    "/content/drive/MyDrive/ECE662/662 Neuromorph/accumulator-fitting/runs/chb05_lif_s0_leak_shift4",
+    "/content/drive/MyDrive/ECE662/662 Neuromorph/accumulator-fitting/runs/chb05_alif_s0_leak_shift4",
+    "/content/drive/MyDrive/ECE662/662 Neuromorph/accumulator-fitting/runs/chb05_scnn_s0_leak_shift4"
+  ],
+  "N_MEMBERS": 3,
+  "WINDOW_LEN": 128,
+  "MAX_SHIFT": 3,
+  "mode": 1,
+  "margin": 0,
+  "shift": [
+    0,
+    0,
+    0
+  ],
+  "alarm_n": 3
+}
