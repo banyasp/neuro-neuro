@@ -18,7 +18,7 @@ module tb_model_scnn_lif;
 `else
     localparam integer EXPECTED_CYCLES = 4, ABORT_AFTER = 1;
     // test-case weights paired with the expected outputs (run from the handoff folder)
-    model_scnn_lif #(.W1_FILE("weights_l1.mem"), .W2_FILE("weights_l2.mem"), .W3_FILE("weights_l3.mem")) dut (.*);
+    model_scnn_lif #(.LEAK_SHIFT(5), .W1_FILE("weights_l1.mem"), .W2_FILE("weights_l2.mem"), .W3_FILE("weights_l3.mem")) dut (.*);
     // Exercise the existing named-port API with both new inputs deliberately omitted.
     wire legacy_spike;
     lif_layer #(.N_IN(1), .N_OUT(1)) legacy (

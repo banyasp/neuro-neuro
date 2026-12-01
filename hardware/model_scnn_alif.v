@@ -13,14 +13,14 @@ module model_scnn_alif #(
     parameter integer DILATION_B = 3,
     parameter integer DEPTH_MULT = 2,
     parameter integer WINDOW_LEN = 128,
-    parameter integer LEAK_SHIFT = 5,
+    parameter integer LEAK_SHIFT = 5,   // frozen Nov 29: SCNN-ALIF keeps 5 (ML/handoff/Frozen_Model_Parameters.md)
     parameter integer ADAPT_SHIFT = 7,
     parameter integer A_INC = 16,
     parameter signed [15:0] THETA = 16'sd64,
-    parameter WEIGHT_DIR = "../trained_weights/", // relative to hardware/; point at a subfolder for another weight set
-    parameter W1_FILE = {WEIGHT_DIR, "weights_scnn_alif_layer1.mem"},
-    parameter W2_FILE = {WEIGHT_DIR, "weights_scnn_alif_layer2.mem"},
-    parameter W3_FILE = {WEIGHT_DIR, "weights_scnn_alif_layer3.mem"}
+    parameter WEIGHT_DIR = "../ML/handoff/scnn_alif_final/patient_chb01/", // trained weights (one folder per patient), relative to hardware/
+    parameter W1_FILE = {WEIGHT_DIR, "weights_l1.mem"},
+    parameter W2_FILE = {WEIGHT_DIR, "weights_l2.mem"},
+    parameter W3_FILE = {WEIGHT_DIR, "weights_l3.mem"}
 ) (
     input  wire clk, rst_n, sample_valid,
     output wire sample_ready,

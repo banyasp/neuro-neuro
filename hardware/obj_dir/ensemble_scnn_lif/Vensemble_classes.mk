@@ -40,18 +40,18 @@ VM_CLASSES_FAST += \
   Vensemble___024root__9 \
   Vensemble___024root__10 \
   Vensemble___024root__11 \
-  Vensemble_lif_layer__N20_NB4_Uz461fae86__0 \
-  Vensemble_lif_layer__N20_NB4_Uz461fae86__1 \
-  Vensemble_lif_layer__N20_NB4_Uz461fae86__2 \
-  Vensemble_lif_layer__N20_NB4_Uz461fae86__3 \
-  Vensemble_lif_layer__N20_NB4_Uz461fae86__4 \
-  Vensemble_lif_layer__N20_NB4_Uz461fae86__5 \
-  Vensemble_lif_layer__N20_NB4_Uz461fae86__6 \
-  Vensemble_lif_layer__N20_NB4_Uz461fae86__7 \
-  Vensemble_lif_layer__N20_NB4_Uz461fae86__8 \
-  Vensemble_lif_layer__N20_NB4_Uz461fae86__9 \
-  Vensemble_lif_layer__N20_NB4_Uz461fae86__10 \
-  Vensemble_lif_layer__N20_NB4_Uz461fae86__11 \
+  Vensemble_lif_layer__pib94808bc__0 \
+  Vensemble_lif_layer__pib94808bc__1 \
+  Vensemble_lif_layer__pib94808bc__2 \
+  Vensemble_lif_layer__pib94808bc__3 \
+  Vensemble_lif_layer__pib94808bc__4 \
+  Vensemble_lif_layer__pib94808bc__5 \
+  Vensemble_lif_layer__pib94808bc__6 \
+  Vensemble_lif_layer__pib94808bc__7 \
+  Vensemble_lif_layer__pib94808bc__8 \
+  Vensemble_lif_layer__pib94808bc__9 \
+  Vensemble_lif_layer__pib94808bc__10 \
+  Vensemble_lif_layer__pib94808bc__11 \
 
 # Generated module classes, non-fast-path, compile with low/medium optimization
 VM_CLASSES_SLOW += \
@@ -65,19 +65,19 @@ VM_CLASSES_SLOW += \
   Vensemble___024root__6__Slow \
   Vensemble___024root__7__Slow \
   Vensemble___024root__8__Slow \
-  Vensemble_lif_layer__N20_NB4_Uz461fae86__Slow \
-  Vensemble_lif_layer__N20_NB4_Uz461fae86__0__Slow \
-  Vensemble_lif_layer__N20_NB4_Uz461fae86__1__Slow \
-  Vensemble_lif_layer__N20_NB4_Uz461fae86__2__Slow \
-  Vensemble_lif_layer__N20_NB4_Uz461fae86__3__Slow \
-  Vensemble_lif_layer__N20_NB4_Uz461fae86__4__Slow \
-  Vensemble_lif_layer__N20_NB4_Uz461fae86__5__Slow \
-  Vensemble_lif_layer__N20_NB4_Uz461fae86__6__Slow \
-  Vensemble_lif_layer__N20_NB4_Uz461fae86__7__Slow \
-  Vensemble_lif_layer__N20_NB4_Uz461fae86__8__Slow \
-  Vensemble_lif_layer__N20_NB4_Uz461fae86__9__Slow \
-  Vensemble_lif_layer__N20_NB4_Uz461fae86__10__Slow \
-  Vensemble_lif_layer__N20_NB4_Uz461fae86__11__Slow \
+  Vensemble_lif_layer__pib94808bc__Slow \
+  Vensemble_lif_layer__pib94808bc__0__Slow \
+  Vensemble_lif_layer__pib94808bc__1__Slow \
+  Vensemble_lif_layer__pib94808bc__2__Slow \
+  Vensemble_lif_layer__pib94808bc__3__Slow \
+  Vensemble_lif_layer__pib94808bc__4__Slow \
+  Vensemble_lif_layer__pib94808bc__5__Slow \
+  Vensemble_lif_layer__pib94808bc__6__Slow \
+  Vensemble_lif_layer__pib94808bc__7__Slow \
+  Vensemble_lif_layer__pib94808bc__8__Slow \
+  Vensemble_lif_layer__pib94808bc__9__Slow \
+  Vensemble_lif_layer__pib94808bc__10__Slow \
+  Vensemble_lif_layer__pib94808bc__11__Slow \
 
 # Generated support classes, fast-path, compile with highest optimization
 VM_SUPPORT_FAST += \

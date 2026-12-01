@@ -23,7 +23,17 @@ module ensemble #(
     parameter integer MAX_SHIFT  = 3,
     parameter integer FIFO_DEPTH = WINDOW_LEN,
     parameter integer SCNN_ALIF  = 0,        // 0: model_scnn_lif, 1: model_scnn_alif
-    parameter WEIGHT_DIR = "../trained_weights/",
+    // Leak shifts frozen Nov 29 (ML/handoff/Frozen_Model_Parameters.md); must match the weight set.
+    parameter integer LIF_LEAK_SHIFT       = 4,
+    parameter integer ALIF_LEAK_SHIFT      = 4,
+    parameter integer SCNN_LEAK_SHIFT      = 4,
+    parameter integer SCNN_ALIF_LEAK_SHIFT = 5,
+    // Per-patient weights: <HANDOFF_DIR><model>_final/patient_<PATIENT>/weights_l<n>.mem, and the
+    // accumulator rule fitted for that patient (export_params.py output) in ACC_DIR.
+    // Paths are relative to the directory the simulator runs in (hardware/).
+    parameter PATIENT     = "chb01",
+    parameter HANDOFF_DIR = "../ML/handoff/",
+    parameter ACC_DIR     = {"accumulator_weights/", PATIENT, "/"},
     localparam integer N_MEMBERS = 3,
     localparam integer COUNT_W = $clog2(WINDOW_LEN+1)
 ) (
@@ -56,12 +66,12 @@ module ensemble #(
     wire [N_MEMBERS-1:0] member_ready;   // accumulator queue status; overruns latch `overflow`
 
     // ---------------- members 0, 1: SNN-LIF, SNN-ALIF ----------------
-    ensemble_snn_slot #(.ALIF(0), .N_IN(N_IN), .WINDOW_LEN(WINDOW_LEN), .WEIGHT_DIR(WEIGHT_DIR)) lif_slot (
+    ensemble_snn_slot #(.ALIF(0), .LEAK_SHIFT(LIF_LEAK_SHIFT), .N_IN(N_IN), .WINDOW_LEN(WINDOW_LEN), .WEIGHT_DIR({HANDOFF_DIR, "lif_final/patient_", PATIENT, "/"})) lif_slot (
         .clk(clk), .rst_n(rst_n), .window_done(window_valid),
         .in_valid(lif_in_valid), .in_spikes(lif_in_spikes), .in_ready(lif_in_ready),
         .out_valid(member_valid[0]), .out_spikes(member_spikes[1:0])
     );
-    ensemble_snn_slot #(.ALIF(1), .N_IN(N_IN), .WINDOW_LEN(WINDOW_LEN), .WEIGHT_DIR(WEIGHT_DIR)) alif_slot (
+    ensemble_snn_slot #(.ALIF(1), .LEAK_SHIFT(ALIF_LEAK_SHIFT), .N_IN(N_IN), .WINDOW_LEN(WINDOW_LEN), .WEIGHT_DIR({HANDOFF_DIR, "alif_final/patient_", PATIENT, "/"})) alif_slot (
         .clk(clk), .rst_n(rst_n), .window_done(window_valid),
         .in_valid(alif_in_valid), .in_spikes(alif_in_spikes), .in_ready(alif_in_ready),
         .out_valid(member_valid[1]), .out_spikes(member_spikes[3:2])
@@ -87,13 +97,13 @@ module ensemble #(
     end
 
     generate if (SCNN_ALIF) begin : scnn_alif
-        model_scnn_alif #(.N_CH(N_CH), .WINDOW_LEN(WINDOW_LEN), .WEIGHT_DIR(WEIGHT_DIR)) model (
+        model_scnn_alif #(.N_CH(N_CH), .WINDOW_LEN(WINDOW_LEN), .LEAK_SHIFT(SCNN_ALIF_LEAK_SHIFT), .WEIGHT_DIR({HANDOFF_DIR, "scnn_alif_final/patient_", PATIENT, "/"})) model (
             .clk(clk), .rst_n(rst_n), .sample_valid(scnn_accept), .sample_ready(scnn_model_ready),
             .sample_spikes(scnn_in_spikes), .step_valid(member_valid[2]), .out_spikes(member_spikes[5:4]),
             .window_valid(), .count0(), .count1(), .window_decision()
         );
     end else begin : scnn_lif
-        model_scnn_lif #(.N_CH(N_CH), .WINDOW_LEN(WINDOW_LEN), .WEIGHT_DIR(WEIGHT_DIR)) model (
+        model_scnn_lif #(.N_CH(N_CH), .WINDOW_LEN(WINDOW_LEN), .LEAK_SHIFT(SCNN_LEAK_SHIFT), .WEIGHT_DIR({HANDOFF_DIR, "scnn_lif_final/patient_", PATIENT, "/"})) model (
             .clk(clk), .rst_n(rst_n), .sample_valid(scnn_accept), .sample_ready(scnn_model_ready),
             .sample_spikes(scnn_in_spikes), .step_valid(member_valid[2]), .out_spikes(member_spikes[5:4]),
             .window_valid(), .count0(), .count1(), .window_decision()
@@ -103,7 +113,7 @@ module ensemble #(
     // ---------------- accumulator ----------------
     ensemble_accumulator_top #(
         .N_MEMBERS(N_MEMBERS), .WINDOW_LEN(WINDOW_LEN), .MAX_SHIFT(MAX_SHIFT),
-        .FIFO_DEPTH(FIFO_DEPTH), .WEIGHT_DIR(WEIGHT_DIR)
+        .FIFO_DEPTH(FIFO_DEPTH), .WEIGHT_DIR(ACC_DIR)
     ) accumulator (
         .clk(clk), .rst_n(rst_n),
         .member_valid(member_valid), .member_spikes(member_spikes), .member_ready(member_ready),
@@ -119,9 +129,10 @@ endmodule
 // window's last output, and no new window until the accumulator finishes this one.
 module ensemble_snn_slot #(
     parameter integer ALIF = 0,
+    parameter integer LEAK_SHIFT = 4,
     parameter integer N_IN = 46,
     parameter integer WINDOW_LEN = 128,
-    parameter WEIGHT_DIR = "../trained_weights/"
+    parameter WEIGHT_DIR = "../ML/handoff/lif_final/patient_chb01/"   // this member's weight folder
 ) (
     input  wire clk, rst_n,
     input  wire window_done,            // accumulator window_valid
@@ -164,12 +175,12 @@ module ensemble_snn_slot #(
     end
 
     generate if (ALIF) begin : alif
-        model_snn_alif #(.N_IN(N_IN), .N_OUT(2), .WEIGHT_DIR(WEIGHT_DIR)) model (
+        model_snn_alif #(.N_IN(N_IN), .N_OUT(2), .LEAK_SHIFT(LEAK_SHIFT), .WEIGHT_DIR(WEIGHT_DIR)) model (
             .clk(clk), .rst(model_rst_n), .in_valid(accept), .in_spikes(accept ? in_spikes : {N_IN{1'b0}}),
             .out_valid(out_valid), .out_spikes(out_spikes), .hidden_spikes()
         );
     end else begin : lif
-        model_snn_lif #(.N_IN(N_IN), .N_OUT(2), .WEIGHT_DIR(WEIGHT_DIR)) model (
+        model_snn_lif #(.N_IN(N_IN), .N_OUT(2), .LEAK_SHIFT(LEAK_SHIFT), .WEIGHT_DIR(WEIGHT_DIR)) model (
             .clk(clk), .rst(model_rst_n), .in_valid(accept), .in_spikes(accept ? in_spikes : {N_IN{1'b0}}),
             .out_valid(out_valid), .out_spikes(out_spikes), .hidden_spikes()
         );

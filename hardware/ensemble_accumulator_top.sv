@@ -6,7 +6,7 @@ module ensemble_accumulator_top #(
     parameter integer WINDOW_LEN = 128,
     parameter integer MAX_SHIFT = 3,
     parameter integer FIFO_DEPTH = WINDOW_LEN,
-    parameter WEIGHT_DIR = "../trained_weights/",
+    parameter WEIGHT_DIR = "../ML/handoff/accumulator/", // relative to hardware/
     parameter SHIFT_FILE = {WEIGHT_DIR, "weights_shift.mem"},
     parameter MARGIN_FILE = {WEIGHT_DIR, "weights_margin.mem"},
     parameter MODE_FILE = {WEIGHT_DIR, "weights_mode.mem"},

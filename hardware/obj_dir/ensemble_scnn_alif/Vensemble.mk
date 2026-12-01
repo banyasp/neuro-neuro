@@ -52,7 +52,7 @@ VM_USER_CLASSES = \
 
 # User .cpp directories (from .cpp's on Verilator command line)
 VM_USER_DIR = \
-  ../../../../../../../../Users/arnavnanda/College/Senior/ECE662/neuro-neuro/hardware \
+  ../.. \
 
 ### Default rules...
 # Include list of all generated classes
