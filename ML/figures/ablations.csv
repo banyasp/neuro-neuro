@@ -1,0 +1,8 @@
+group,ablation,d_f1_chb01,d_f1_chb03,d_fp_pct_chb01,d_fp_pct_chb03
+Window length (default 1 s),0.5 s,-0.126,0.0602,0.401,-0.1669
+Window length (default 1 s),2 s,-0.0338,0.2294,0.0669,-0.2529
+Leak shift k (default 5),k = 4 (adopted),0.0564,0.11,-0.0307,-0.2061
+Leak shift k (default 5),k = 6,-0.0387,0.0514,0.2023,-0.1328
+Hidden neurons (default 64),32,-0.0397,-0.0865,0.215,0.2124
+Hidden neurons (default 64),192,0.0318,0.1242,0.0506,0.0354
+Weight precision (default int8),Float (no quantization),-0.0085,-0.0221,-0.0108,0.0303
