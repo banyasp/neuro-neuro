@@ -1,0 +1,2 @@
+TEST (8.0 h), count [alif<<0] margin   0: N = 10: detected 1/1  FA/h 0.00  mean delay 16.5 s
+wrote /content/drive/MyDrive/ECE662/662 Neuromorph/accumulator-fitting/runs/ensembles/alif/chb08_accumulator_alif_s1/test_results.json

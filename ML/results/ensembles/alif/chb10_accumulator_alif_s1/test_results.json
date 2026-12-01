@@ -1,0 +1,30 @@
+{
+  "setting": "count [alif<<0] margin   0",
+  "hours": 4.0,
+  "window": {
+    "tp": 227,
+    "fp": 38,
+    "fn": 57,
+    "tn": 28476,
+    "sensitivity": 0.7992957746478874,
+    "specificity": 0.9986673213158449,
+    "precision": 0.8566037735849057,
+    "f1": 0.8269581056466302,
+    "fp_per_hour": 9.5
+  },
+  "alarm": {
+    "margin": 0,
+    "n_consec": 2,
+    "seizures": 2,
+    "annotated_seizures": 2,
+    "detected": 2,
+    "sensitivity": 1.0,
+    "false_alarms": 3,
+    "precision": 0.4,
+    "f1": 0.5714285714285714,
+    "fa_per_hour": 0.75,
+    "mean_delay_s": 1.5,
+    "median_delay_s": 1.5,
+    "max_delay_s": 2.5
+  }
+}

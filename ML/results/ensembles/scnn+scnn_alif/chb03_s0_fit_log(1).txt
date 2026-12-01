@@ -1,0 +1,31 @@
+chb03 validation: 79189 windows (93 seizure), 11.0 h, members scnn, scnn_alif
+
+Baselines (each member alone at margin 0, then the fixed rules):
+  scnn                         N =  3: detected 1/1  FA/h 0.00  mean delay 1.5 s
+  scnn_alif                    N =  3: detected 1/1  FA/h 0.00  mean delay 2.0 s
+  pooled                       N =  2: detected 1/1  FA/h 0.18  mean delay 1.5 s
+  any                          N =  3: detected 1/1  FA/h 0.09  mean delay 1.5 s
+  majority                     N =  2: detected 1/1  FA/h 0.00  mean delay 1.5 s
+
+Choosing among the 3 fixed rules (target FA/h < 0.2)...
+  chosen: pooled = count [scnn<<0, scnn_alif<<0] margin   0  N =  2: detected 1/1  FA/h 0.18  mean delay 1.5 s
+  window level: sens 0.527  prec 0.445  FP/h 5.5
+  (5 distinct decision vectors among 3 settings and the member baselines)
+
+Leave one recording out (11 validation recordings): is the selection procedure itself reliable?
+
+  --search fixed: chosen without each recording, then scored on it
+    chb03_24     vote  [scnn<<0, scnn_alif<<0] margin   1      N =  2: detected 0/0  false alarms  0  delay   -  
+    chb03_25     vote  [scnn<<0, scnn_alif<<0] margin   1      N =  2: detected 0/0  false alarms  0  delay   -  
+    chb03_26     vote  [scnn<<0, scnn_alif<<0] margin   1      N =  2: detected 0/0  false alarms  0  delay   -  
+    chb03_27     count [scnn<<0, scnn_alif<<0] margin   0      N =  2: detected 0/0  false alarms  1  delay   -  
+    chb03_28     vote  [scnn<<0, scnn_alif<<0] margin   1      N =  2: detected 0/0  false alarms  0  delay   -  
+    chb03_29     vote  [scnn<<0, scnn_alif<<0] margin   1      N =  2: detected 0/0  false alarms  0  delay   -  
+    chb03_30     vote  [scnn<<0, scnn_alif<<0] margin   1      N =  2: detected 0/0  false alarms  0  delay   -  
+    chb03_31     vote  [scnn<<0, scnn_alif<<0] margin   1      N =  2: detected 0/0  false alarms  0  delay   -  
+    chb03_32     vote  [scnn<<0, scnn_alif<<0] margin   1      N =  2: detected 0/0  false alarms  0  delay   -  
+    chb03_33     count [scnn<<0, scnn_alif<<0] margin   0      N =  2: detected 0/0  false alarms  1  delay   -  
+    chb03_34     vote  [scnn<<0, scnn_alif<<0] margin   1      N =  2: detected 1/1  false alarms  0  delay 1.5 s
+    TOTAL: detected 1/1  FA/h 0.18  mean delay 1.5 s  (2 distinct settings across 11 folds)
+
+wrote /content/drive/MyDrive/ECE662/662 Neuromorph/accumulator-fitting/runs/ensembles/scnn+scnn_alif/chb03_accumulator_scnn+scnn_alif_s0/results.json and params_int8.npz
