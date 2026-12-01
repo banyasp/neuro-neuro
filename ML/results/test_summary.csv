@@ -1,0 +1,7 @@
+config,balanced_window_acc_%,window_FNR_%,seizures_detected,false_alarms,FA_per_h,hours
+lif,80.5,38.32,14/14,28,0.281,99.6
+alif,82.22,35.07,14/14,34,0.341,99.6
+scnn,83.92,31.35,14/14,60,0.602,99.6
+scnn_alif,83.08,32.74,14/14,38,0.381,99.6
+lif+alif,82.04,35.38,14/14,25,0.251,99.6
+lif+alif+scnn+scnn_alif,79.78,40.15,14/14,32,0.321,99.6
